@@ -1,24 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MyKaraoke.Video
+
+Create and share karaoke videos. Upload any video, add synchronized lyrics, apply karaoke effects, and export your performances.
+
+## Features
+
+- **Video Upload** – Drag & drop or browse for MP4, WebM, MOV
+- **Lyrics Editor** – Paste lyrics, sync with timestamps, LRC format support
+- **Karaoke Player** – Video playback with real-time lyric highlighting
+- **Effects Panel** – Vocal removal, key change, tempo, reverb (placeholders for FFmpeg integration)
+
+## Project Structure
+
+```
+src/
+├── app/
+│   ├── api/
+│   │   ├── upload/     # Video upload endpoint
+│   │   └── process/    # Video processing pipeline
+│   ├── dashboard/      # Project management
+│   ├── editor/         # Lyrics & effects editor
+│   ├── player/         # Karaoke player view
+│   └── page.tsx        # Home page
+├── components/
+│   ├── VideoUploader/
+│   ├── LyricsEditor/
+│   ├── KaraokePlayer/
+│   └── EffectsPanel/
+└── lib/
+    ├── lyrics-parser/  # LRC parsing, WebVTT export
+    └── video-processing/
+```
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to see the app.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Tech Stack
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Next.js 16** – App Router, TypeScript, Tailwind CSS
+- **@ffmpeg/ffmpeg** – Client-side video/audio processing (to be wired)
+- **lrc-parser** – LRC lyrics format parsing
+- **howler** – Audio playback
 
 ## Learn More
 
