@@ -8,10 +8,14 @@ export function VideoUploader() {
   const [isProcessing, setIsProcessing] = useState(false);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
 
+  const isAudio = (f: File) => f.type.startsWith("audio/");
+  const isVideo = (f: File) => f.type.startsWith("video/");
+  const isValidMedia = (f: File) => isAudio(f) || isVideo(f);
+
   const handleDrop = useCallback((e: React.DragEvent) => {
     e.preventDefault();
     const droppedFile = e.dataTransfer.files[0];
-    if (droppedFile?.type.startsWith("video/")) {
+    if (droppedFile && isValidMedia(droppedFile)) {
       setFile(droppedFile);
       setPreviewUrl(URL.createObjectURL(droppedFile));
     }
@@ -24,7 +28,7 @@ export function VideoUploader() {
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const selected = e.target.files?.[0];
-    if (selected?.type.startsWith("video/")) {
+    if (selected && isValidMedia(selected)) {
       setFile(selected);
       setPreviewUrl(URL.createObjectURL(selected));
     }
@@ -36,7 +40,7 @@ export function VideoUploader() {
     setProgress(0);
 
     const formData = new FormData();
-    formData.append("video", file);
+    formData.append(isAudio(file) ? "audio" : "video", file);
 
     try {
       const res = await fetch("/api/upload", {
@@ -72,20 +76,30 @@ export function VideoUploader() {
       >
         <input
           type="file"
-          accept="video/*"
+          accept="video/*,audio/*"
           onChange={handleFileChange}
           className="absolute inset-0 cursor-pointer opacity-0"
         />
         <div className="flex flex-col items-center justify-center gap-4 py-16 px-8">
-          {previewUrl ? (
+          {previewUrl && file ? (
             <div className="relative w-full max-w-md">
-              <video
-                src={previewUrl}
-                controls
-                className="w-full rounded-xl bg-black"
-              />
+              {isAudio(file) ? (
+                <div className="rounded-xl bg-black/80 p-6">
+                  <audio
+                    src={previewUrl}
+                    controls
+                    className="w-full"
+                  />
+                </div>
+              ) : (
+                <video
+                  src={previewUrl}
+                  controls
+                  className="w-full rounded-xl bg-black"
+                />
+              )}
               <p className="mt-2 truncate text-center text-sm text-rose-200/90">
-                {file?.name}
+                {file.name}
               </p>
             </div>
           ) : (
@@ -106,10 +120,10 @@ export function VideoUploader() {
                 </svg>
               </div>
               <p className="text-center text-lg font-medium text-rose-100">
-                Drop your video here or click to browse
+                Drop your video or audio here or click to browse
               </p>
               <p className="text-sm text-rose-300/70">
-                MP4, WebM, MOV supported
+                Video: MP4, WebM, MOV • Audio: MP3, WAV, OGG, M4A
               </p>
             </>
           )}
@@ -122,7 +136,7 @@ export function VideoUploader() {
             disabled={isProcessing}
             className="rounded-xl bg-rose-500 px-6 py-2.5 font-semibold text-white transition hover:bg-rose-400 disabled:opacity-50"
           >
-            {isProcessing ? "Processing..." : "Extract Audio & Process"}
+            {isProcessing ? "Processing..." : "Process"}
           </button>
           <button
             onClick={handleReset}

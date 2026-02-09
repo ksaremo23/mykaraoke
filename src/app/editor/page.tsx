@@ -8,7 +8,8 @@ import { EffectsPanel } from "@/components/EffectsPanel";
 
 export default function EditorPage() {
   const [lyrics, setLyrics] = useState<LyricLine[]>([]);
-  const [videoUrl, setVideoUrl] = useState<string | null>(null);
+  const [mediaUrl, setMediaUrl] = useState<string | null>(null);
+  const [mediaType, setMediaType] = useState<"video" | "audio">("video");
   const [scrubTime, setScrubTime] = useState(0);
 
   return (
@@ -29,9 +30,9 @@ export default function EditorPage() {
               <h2 className="mb-4 text-lg font-medium text-rose-200">
                 Karaoke Player
               </h2>
-              <KaraokePlayer videoUrl={videoUrl} lyrics={lyrics} />
+              <KaraokePlayer mediaUrl={mediaUrl} mediaType={mediaType} lyrics={lyrics} />
               <p className="mt-2 text-sm text-rose-400/60">
-                Add a video via the upload section on the home page.
+                Add a video or audio via the upload section on the home page.
               </p>
             </section>
             <section>

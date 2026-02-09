@@ -4,13 +4,16 @@ import { useRef, useEffect, useState } from "react";
 import type { LyricLine } from "./LyricsEditor";
 
 export function KaraokePlayer({
-  videoUrl,
+  mediaUrl,
+  mediaType = "video",
   lyrics,
 }: {
-  videoUrl: string | null;
+  mediaUrl: string | null;
+  mediaType?: "video" | "audio";
   lyrics: LyricLine[];
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const audioRef = useRef<HTMLAudioElement>(null);
   const [currentTime, setCurrentTime] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
   const currentLine = lyrics.find(
@@ -18,33 +21,44 @@ export function KaraokePlayer({
   );
 
   useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-    const onTimeUpdate = () => setCurrentTime(video.currentTime);
+    const el = mediaType === "audio" ? audioRef.current : videoRef.current;
+    if (!el) return;
+    const onTimeUpdate = () => setCurrentTime(el.currentTime);
     const onPlay = () => setIsPlaying(true);
     const onPause = () => setIsPlaying(false);
-    video.addEventListener("timeupdate", onTimeUpdate);
-    video.addEventListener("play", onPlay);
-    video.addEventListener("pause", onPause);
+    el.addEventListener("timeupdate", onTimeUpdate);
+    el.addEventListener("play", onPlay);
+    el.addEventListener("pause", onPause);
     return () => {
-      video.removeEventListener("timeupdate", onTimeUpdate);
-      video.removeEventListener("play", onPlay);
-      video.removeEventListener("pause", onPause);
+      el.removeEventListener("timeupdate", onTimeUpdate);
+      el.removeEventListener("play", onPlay);
+      el.removeEventListener("pause", onPause);
     };
-  }, []);
+  }, [mediaUrl, mediaType]);
 
   return (
     <div className="flex flex-col gap-4">
       <div className="relative overflow-hidden rounded-2xl bg-black">
-        <video
-          ref={videoRef}
-          src={videoUrl || undefined}
-          controls
-          className="w-full"
-        />
-        {!videoUrl && (
+        {mediaType === "audio" ? (
+          <div className="flex items-center justify-center bg-rose-950/60 py-12 px-6">
+            <audio
+              ref={audioRef}
+              src={mediaUrl || undefined}
+              controls
+              className="w-full max-w-md"
+            />
+          </div>
+        ) : (
+          <video
+            ref={videoRef}
+            src={mediaUrl || undefined}
+            controls
+            className="w-full"
+          />
+        )}
+        {!mediaUrl && (
           <div className="absolute inset-0 flex items-center justify-center bg-rose-950/80">
-            <p className="text-rose-300/80">Add a video to get started</p>
+            <p className="text-rose-300/80">Add a video or audio to get started</p>
           </div>
         )}
       </div>

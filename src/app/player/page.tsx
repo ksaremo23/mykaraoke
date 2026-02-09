@@ -22,9 +22,9 @@ export default function PlayerPage() {
             Karaoke Player
           </h1>
         </nav>
-        <KaraokePlayer videoUrl={null} lyrics={sampleLyrics} />
+        <KaraokePlayer mediaUrl={null} mediaType="video" lyrics={sampleLyrics} />
         <p className="mt-4 text-center text-sm text-rose-400/60">
-          Add a video in the editor to see synced lyrics in action.
+          Add a video or audio in the editor to see synced lyrics in action.
         </p>
       </div>
     </main>

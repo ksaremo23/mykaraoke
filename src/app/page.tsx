@@ -22,7 +22,7 @@ export default function Home() {
 
         <section className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {[
-            { icon: "📤", title: "Upload any video", desc: "MP4, WebM, MOV supported" },
+            { icon: "📤", title: "Upload video or audio", desc: "MP4, WebM, MOV, MP3, WAV, OGG" },
             { icon: "📝", title: "Synced lyrics", desc: "LRC format or manual timing" },
             { icon: "🎤", title: "Karaoke effects", desc: "Vocal removal, key change" },
             { icon: "🔗", title: "Share your videos", desc: "Export and share anywhere" },
